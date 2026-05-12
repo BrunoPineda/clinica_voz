@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+
+# Entornos
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# PyInstaller
+*.spec.bak
+
+# Pruebas / salidas de audio locales
+salida.wav
+*.wav
+
+# Modelos Piper (pesados; bajar con piper.download_voices)
+models/*.onnx
