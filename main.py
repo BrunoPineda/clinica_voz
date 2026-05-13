@@ -5,6 +5,7 @@ import wave
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
 from piper import PiperVoice
@@ -21,7 +22,7 @@ def _base_dir() -> str:
 
 MODEL_PATH = os.environ.get(
     "PIPER_MODEL_PATH",
-    os.path.join(_base_dir(), "models", "es_ES-sharvard-medium.onnx"),
+    os.path.join(_base_dir(), "models", "es_AR-daniela-high.onnx"),
 )
 
 _voice: PiperVoice | None = None
@@ -34,8 +35,8 @@ async def lifespan(_: FastAPI):
         raise RuntimeError(
             f"No se encuentra el modelo Piper en {MODEL_PATH!r}. "
             "Descarga un .onnx (y su .json) y define PIPER_MODEL_PATH, o coloca "
-            "es_ES-sharvard-medium.onnx en la carpeta models/. "
-            "Ejemplo: python -m piper.download_voices es_ES-sharvard-medium "
+            "es_AR-daniela-high.onnx en la carpeta models/. "
+            "Ejemplo: python -m piper.download_voices es_AR-daniela-high "
             "--data-dir models"
         )
     _voice = PiperVoice.load(MODEL_PATH)
@@ -44,6 +45,14 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="TTS Piper", version="1.0.0", lifespan=lifespan)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type"],
+    allow_credentials=False,
+    max_age=86400,
+)
 
 
 class TTSBody(BaseModel):
@@ -77,6 +86,6 @@ if __name__ == "__main__":
     uvicorn.run(
         "main:app",
         host=os.environ.get("TTS_HOST", "0.0.0.0"),
-        port=int(os.environ.get("TTS_PORT", "7777")),
+        port=int(os.environ.get("TTS_PORT", "7717")),
         log_level="info",
     )

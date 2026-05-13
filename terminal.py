@@ -41,8 +41,8 @@ def main() -> None:
     )
     p.add_argument(
         "--url",
-        default="http://127.0.0.1:7777/tts",
-        help="URL completa del endpoint (por defecto: http://127.0.0.1:7777/tts)",
+        default="http://127.0.0.1:7717/tts",
+        help="URL completa del endpoint (por defecto: http://127.0.0.1:7717/tts)",
     )
     p.add_argument(
         "--timeout",
